@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Plank the Halls</title>
+<meta name="claude:search" content="A Christmas plank game for a tilting plank board. You lean the board to fly Santa's sleigh over snowy rooftops at twilight, dropping presents down chimneys and dodging pines, balloons and light strings. A plank timer runs the whole time, with a 30 second North Pole sprint after your goal. Similar to a hang gliding or endless flyer game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:Sansita;font-weight:400;src:url(sansita-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Sansita;font-weight:700;src:url(sansita-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Sansita Swashed";font-weight:800;src:url(sansita-swashed-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--night:#2a1f4e;--snow:#fff6f2;--red:#d8263c;--gold:#ffd36b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--snow);font:17px/1.4 Sansita,"Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.big,h1{font-family:"Sansita Swashed",Sansita,Georgia,serif;font-weight:800;line-height:1}
+#hud{position:fixed;inset:0;pointer-events:none;padding:calc(env(safe-area-inset-top) + 14px) 18px 18px;text-align:center;text-shadow:0 2px 10px #1a1238}
+#time{font-size:clamp(58px,19vmin,104px)}
+#phase{font-size:20px;font-weight:700;min-height:28px}
+#bar{height:8px;border-radius:4px;background:#ffffff38;max-width:340px;margin:6px auto 10px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--gold)}
+#stats{display:flex;justify-content:center;gap:28px;font-size:22px;font-weight:700}
+#pop{position:absolute;left:0;right:0;top:36%;font-size:38px;opacity:0}
+#lean{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);width:64px;height:64px;margin-left:-32px;border:3px solid #ffffff70;border-radius:50%}
+#lean i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--snow)}
+#flash{position:fixed;inset:0;background:#e8304a;opacity:0;pointer-events:none}
+.panel{position:fixed;left:0;right:0;bottom:0;max-height:100%;overflow:auto;touch-action:pan-y;padding:26px 20px calc(env(safe-area-inset-bottom) + 20px);background:linear-gradient(#2a1f4e00,#2a1f4ef0 16%,#2a1f4e 60%)}
+.panel>div{max-width:440px;margin:auto}
+h1{font-size:clamp(44px,14vmin,64px);margin:0 0 8px}
+p{margin:0 0 12px}
+button{font:700 18px/1.1 Sansita,"Trebuchet MS",sans-serif;color:var(--snow);background:#ffffff1f;border:2px solid #ffffff3d;border-radius:14px;min-height:48px;padding:8px 10px;flex:1}
+button[aria-pressed=true]{background:var(--snow);color:var(--night);border-color:var(--snow)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{width:100%;background:var(--red);border-color:var(--red);font-size:24px;min-height:62px;margin-top:4px}
+.row{display:flex;gap:8px;margin:4px 0 12px}
+.lab{font-size:15px;font-weight:700}
+#note{font-size:15px;margin-top:10px}
+#setup{top:0;display:grid;place-content:center;text-align:center;background:#2a1f4ed0}
+#count{font-size:120px}
+#dish{position:relative;width:170px;height:170px;border:4px solid #ffffff80;border-radius:50%;margin:18px auto}
+#dish i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--red);border:3px solid #fff}
+#final{font-size:84px;margin:0}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;font-size:15px}.res b{display:block;font-size:28px}
+@media(orientation:landscape) and (max-height:560px){#hud{text-align:left}#time{font-size:64px}#phase{max-width:190px;line-height:1.15;font-size:17px}#bar{margin:6px 0;width:150px}#stats{position:absolute;right:20px;top:18px;flex-direction:column;gap:4px;text-align:right}#pop{text-align:center;top:26%}#lean{left:auto;right:24px}#setup>div{display:grid;grid-template-columns:auto auto;gap:0 30px;align-items:center}#count{font-size:80px}#dish{width:130px;height:130px;margin:6px auto}}
+[hidden]{display:none!important}
+.allgames{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:9;padding:12px 16px;border-radius:12px;background:#000a;color:#fff;font-weight:700;text-decoration:none}
+</style><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"></head><body>
+<canvas id="gl"></canvas><div id="flash"></div>
+<div id="hud" hidden><div id="time" class="big">0:00</div><div id="phase"></div><div id="bar"><i></i></div>
+<div id="stats"><span id="gifts"></span><span id="score"></span><span id="mult"></span></div><div id="pop" class="big"></div><div id="lean"><i></i></div></div>
+
+<section class="panel" id="menu"><div><a class="allgames" href="../">All games</a><h1>Plank the Halls</h1>
+<p>Lean to steer the sleigh. Lean forward to dive, back to climb. Fly over a glowing chimney and the present drops by itself.</p>
+<div class="lab">Plank goal</div><div class="row" id="goalRow"></div>
+<div class="lab">How far you have to lean</div><div class="row" id="leanRow"></div>
+<div class="row"><button id="inv" aria-pressed="false">Forward climbs</button><button id="snd" aria-pressed="true">Sound</button></div>
+<button class="go" id="start">Start</button><p id="note"></p></div></section>
+
+<section class="panel" id="setup" hidden><div><div class="big" id="count">10</div><p id="setMsg" style="font-size:24px"></p><div id="dish"><i></i></div><p>Rest your forearms flat on the pads.<br>Keep fingers off the outer edge.</p><p id="setNote"></p></div></section>
+
+<section class="panel" id="paused" hidden><div><h1>Still planking?</h1><button class="go" id="resume">Keep going</button><div class="row" style="margin-top:10px"><button id="finish">I'm done</button></div></div></section>
+
+<section class="panel" id="done" hidden><div><a class="allgames" href="../">All games</a><p id="verdict" style="font-size:22px;font-weight:700"></p><p class="big" id="final"></p><p id="finalSub"></p>
+<div class="res"><span><b id="rG"></b>presents</span><span><b id="rB"></b>bullseyes</span><span><b id="rS"></b>points</span></div><p id="bests"></p>
+<button class="go" id="again">Go again</button><div class="row" style="margin-top:10px"><button id="toMenu">Change settings</button></div></div></section>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body></html>

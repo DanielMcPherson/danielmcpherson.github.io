@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plank games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#07424f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:Sansita;font-weight:700;src:url(crabzilla/sansita-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Sansita Swashed";font-weight:800;src:url(crabzilla/sansita-swashed-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#07424f;color:#fff8ea;font:700 17px/1.35 Sansita,"Trebuchet MS",sans-serif;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+main{max-width:920px;margin:auto}h1,h2{font-family:"Sansita Swashed",Sansita,Georgia,serif;font-weight:800;line-height:1.05;margin:0}h1{font-size:42px;margin-bottom:16px}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+a{position:relative;display:block;aspect-ratio:1.55;border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;background:#0b5a6b}a:focus-visible{outline:4px solid #ffd23f}a:active{transform:scale(.98)}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}a div{position:absolute;inset:auto 0 0;padding:60px 16px 14px;background:linear-gradient(#0000,#042a33e6 60%)}h2{font-size:32px}p{margin:4px 0 0}.me{color:#ffd23f}
+</style></head><body><main><h1>Plank games</h1><div id="list"></div></main>
+<script src="games.js"></script>
+<script>
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},t=s=>(s/60|0)+':'+String(Math.floor(s%60)).padStart(2,'0');
+for(const g of GAMES){const a=document.createElement('a');a.href=g.dir+'/';const i=document.createElement('img');i.src=g.dir+'.jpg';i.alt='';const d=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=g.name;p.textContent=g.line;d.append(h,p);const m=g.mine&&g.mine(get,t);if(m){const q=document.createElement('p');q.className='me';q.textContent=m;d.append(q)}a.append(i,d);document.getElementById('list').append(a)}
+if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
+</script></body></html>

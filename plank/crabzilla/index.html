@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Crabzilla</title>
+<meta name="claude:search" content="A plank game for a tilting plank board. You lean to scuttle a crab that snaps up everything near it and grows from shell sized to skyscraper sized, wrecking a seaside city while the city fights back with lemons and butter. The crab, its trophies and the wrecked city are saved between workouts. Similar to a growing hole or giant monster rampage game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:Sansita;font-weight:400;src:url(sansita-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Sansita;font-weight:700;src:url(sansita-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Sansita Swashed";font-weight:800;src:url(sansita-swashed-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--sea:#07424f;--foam:#fff8ea;--crab:#f0482e;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sea);color:var(--foam);font:17px/1.4 Sansita,"Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.big,h1{font-family:"Sansita Swashed",Sansita,Georgia,serif;font-weight:800;line-height:1}
+#hud{position:fixed;inset:0;pointer-events:none;padding:calc(env(safe-area-inset-top) + 12px) 18px 18px;text-align:center;text-shadow:0 2px 8px #053440,0 0 3px #053440}
+#hud::before{content:'';position:absolute;left:0;right:0;top:0;height:min(250px,60vh);background:linear-gradient(#07424fd0,#07424f80 55%,#07424f00);z-index:-1}
+#time{font-size:clamp(54px,17vmin,96px)}#phase{font-size:19px;font-weight:700;min-height:26px}
+#size{font-size:23px;font-weight:700;margin-top:2px}
+#bar{height:12px;border-radius:6px;background:#05344080;max-width:320px;margin:5px auto 4px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--sun)}
+#next{font-size:16px}
+#pop{position:absolute;left:0;right:0;top:33%;font-size:38px;opacity:0}
+#news{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 18px);background:var(--foam);color:#122;text-shadow:none;border-radius:10px;padding:10px 12px;font-size:19px;line-height:1.2;font-weight:700;transform:translateY(200%);transition:transform .35s}#news.on{transform:none}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+.panel{position:fixed;left:0;right:0;bottom:0;max-height:100%;overflow:auto;touch-action:pan-y;padding:34px 20px calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(#07424f00,#07424ff0 14%,#07424f 50%)}
+.panel>div{max-width:440px;margin:auto}h1{font-size:clamp(48px,16vmin,72px);margin:0 0 6px}p{margin:0 0 10px}
+button{font:700 18px/1.1 Sansita,"Trebuchet MS",sans-serif;color:var(--foam);background:#ffffff1f;border:2px solid #ffffff3d;border-radius:14px;min-height:46px;padding:8px 10px;flex:1}
+button[aria-pressed=true]{background:var(--foam);color:var(--sea);border-color:var(--foam)}button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{width:100%;background:var(--crab);border-color:var(--crab);font-size:23px;min-height:62px;margin-bottom:8px}
+#cityRow{flex-wrap:wrap}.row{display:flex;gap:8px;margin:3px 0 10px}.lab{font-size:15px;font-weight:700}#note{font-size:15px;margin:0}
+#setup{top:0;display:grid;place-content:center;text-align:center;background:#07424fd0}#count{font-size:120px}
+#dish{position:relative;width:170px;height:170px;border:4px solid #ffffff80;border-radius:50%;margin:18px auto}#dish i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--crab);border:3px solid #fff}
+#final{font-size:80px;margin:0}#tom{font-size:19px;font-weight:700;color:var(--sun)}
+@media(orientation:landscape) and (max-height:560px){#hud{text-align:left}#hud::before{right:auto;width:360px;height:100%;background:linear-gradient(90deg,#07424fd0,#07424f00)}#time{font-size:58px}#phase,#next,#size{max-width:250px;line-height:1.15}#bar{margin:5px 0;width:200px}#pop{text-align:center;top:24%}#news{left:auto;width:300px}#setup>div{display:grid;grid-template-columns:auto auto;gap:0 30px;align-items:center}#count{font-size:80px}#dish{width:130px;height:130px;margin:6px auto}}
+[hidden]{display:none!important}
+.allgames{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:9;padding:12px 16px;border-radius:12px;background:#000a;color:#fff;font-weight:700;text-decoration:none}
+</style><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"></head><body>
+<canvas id="gl"></canvas><div id="flash"></div>
+<div id="hud" hidden><div id="time" class="big">0:00</div><div id="phase"></div><div id="size"></div><div id="bar"><i></i></div><div id="next"></div><div id="pop" class="big"></div><div id="news"></div></div>
+<section class="panel" id="menu"><div><a class="allgames" href="../">All games</a><h1>Crabzilla</h1><p id="intro">Lean to scuttle. Your claws do the rest. Eat the city, and dodge the red circles.</p>
+<button class="go" id="cont"></button><div class="row" id="cityRow"></div>
+<div class="lab">Plank goal</div><div class="row" id="goalRow"></div><div class="lab">How far you have to lean</div><div class="row" id="leanRow"></div>
+<div class="row"><button id="inv" aria-pressed="false">Flip forward and back</button><button id="snd" aria-pressed="true">Sound</button></div><p id="troph" class="lab"></p><p id="note"></p></div></section>
+<section class="panel" id="setup" hidden><div><div class="big" id="count">10</div><p id="setMsg" style="font-size:24px"></p><div id="dish"><i></i></div><p>Rest your forearms flat on the pads.<br>Keep fingers off the outer edge.</p><p id="setNote"></p></div></section>
+<section class="panel" id="paused" hidden><div><h1>Still planking?</h1><button class="go" id="resume">Keep going</button><div class="row"><button id="finish">I'm done</button></div></div></section>
+<section class="panel" id="done" hidden><div><a class="allgames" href="../">All games</a><p id="verdict" style="font-size:22px;font-weight:700"></p><p class="big" id="final"></p><p id="finalSub"></p><p id="grew" style="font-size:19px"></p><p id="tom"></p><button class="go" id="again">Go again</button><div class="row"><button id="toMenu">Menu</button></div></div></section>
+<script src="three.min.js"></script><script src="plank-core.js"></script><script src="game.js"></script>
+</body></html>
