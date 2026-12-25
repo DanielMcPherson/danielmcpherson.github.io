@@ -30,7 +30,7 @@ Make him want to get on the board tomorrow morning. His own fun comes first; not
 2. `PlankCore({key, goals, onStart, onFrame, onPause, onFinish, bars, fx})` handles tilt, calibration, countdown, settings, sound, saving, pausing and noticing the board was put down. Read `C.x` and `C.y`: -1 to 1, forward is positive. Use a new `key` for each game. `games/crabzilla` and `games/moonshiner` are the examples to copy; Plank the Halls came before the engine.
 3. Include a bot that plays when `window.__BOT` is set, and expose `window.__g={C,sim,draw,...}`. The tools depend on both.
 4. Test: `python3 tools/playtest.py <name>`. Every line must say ok. Then **look at the pictures**: is the player easy to see, is the text readable at arm's length, does it look good?
-5. Film: `python3 tools/film.py <name> 0-13 57-66 113-133`, about 60 seconds of the best parts including the surprise after the goal. He watches this first to decide whether to play. Check a few stills and that there is sound.
+5. No video. Daniel would rather play a new plank game and be surprised, so don't film it and don't give away the surprise after the goal when you tell him it is ready. (`tools/film.py` is there in case he asks for one.)
 6. Publish: add the game at the top of `page/games.js`, add an 880x520 picture as `page/<name>.jpg`, run `python3 build.py`, open `../plank/index.html` through a local web server and start each game, then commit and push to `master`. The site updates within a few minutes.
 7. Add an entry to `LOG.md` and cross the idea off in `IDEAS.md`, in the same commit.
 
@@ -38,4 +38,4 @@ Keep it light: aim for under 200 draw calls and 200,000 triangles, and add insta
 
 ## Tools
 
-`pip install playwright` and a Chromium, plus ffmpeg. The tools draw in software, so filming takes several minutes; run one at a time. Tilt only works on an `https` page in Chrome, not in a downloaded file or inside another app.
+`pip install playwright` and a Chromium, plus ffmpeg only if filming. The tools draw in software and are slow; run one at a time. Tilt only works on an `https` page in Chrome, not in a downloaded file or inside another app.
