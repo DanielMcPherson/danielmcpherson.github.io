@@ -1,6 +1,7 @@
 # Log, newest first
 
 ## Fixes after Daniel played (2026-12-25)
+- All games: a single touch paused the game, most likely a drop of sweat mid-plank. Pausing now takes a double tap in one place.
 - All games: the "board was put down" check fired after 3 seconds of steady tilt or 0.8 s of extreme lean, so hard leaning could end a plank. It now needs 12 seconds of stillness or 2.5 s past 40 degrees. The playtest checks for this.
 - Sore Losers: the puck was untouchable while it dropped, so his mallet ended up in front of it and he knocked it into his own goal. Now it lands beyond his reach, is live at once, and a freshly dropped puck that ends up behind the mallet hops to the front. Once it has been hit, own goals are possible, which he wants. Opponents have no score, so he can't lose. Every 30 seconds held is cheered.
 - Crabzilla: small food was only near the start, and walking straight inland starved the crab for 141 of 150 seconds. Food of every size now appears wherever the crab goes, and the land has no edge.
@@ -11,6 +12,7 @@ Lessons: opponents that track the puck honestly saved everything (0 goals in 2 m
 
 ## Moonshiner (built 2026-12-24, published 2026-12-25)
 Lean to drive a 1940s pickup of moonshine through the Blue Ridge at sunset; mailboxes, forks, landmarks. After the goal: a sheriff chase. Saves cash, truck upgrades, postcards.
+Daniel played it on the board: "lots of fun", more fun than the commercial plank app he uses. This and Plank the Halls are his favorites so far: both are about steering forward through a world.
 Lessons: a frame time of zero turned the menu black (divide by zero). A covered bridge and a train blocked the camera. The sheriff was behind the player and unseen until a rear-view mirror was added.
 
 ## Crabzilla (2026-12-24, published)

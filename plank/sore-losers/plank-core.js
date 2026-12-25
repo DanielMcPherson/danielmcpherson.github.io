@@ -23,7 +23,9 @@ function dropped(dt){const x=M.rx-M.zx,y=M.ry-M.zy,m=Math.hypot(x,y);M.far=m>Mat
  if(tot>=12&&m>4){const xs=M.hist.map(h=>h[0]),ys=M.hist.map(h=>h[1]);if(Math.max(...xs)-Math.min(...xs)<.2&&Math.max(...ys)-Math.min(...ys)<.2)return 12}return 0}
 /* ---- mouse, touch, keys for the desk ---- */
 const keys={};let drag=null;addEventListener('keydown',e=>{keys[e.key]=1;if(e.key=='Escape')pause()});addEventListener('keyup',e=>keys[e.key]=0);
-$('gl').addEventListener('pointerdown',e=>{if(C.mode!='play')return;if(M.ok){pause();return}drag=[e.clientX,e.clientY]});addEventListener('pointermove',e=>{if(drag&&!M.ok){C.x=clamp((e.clientX-drag[0])/80,-1,1);C.y=clamp(-(e.clientY-drag[1])/80,-1,1)}});addEventListener('pointerup',()=>{if(drag){drag=null;C.x=C.y=0}});
+/* a drop of sweat counts as a touch, so pausing takes two quick taps in the same place */
+let tap=null;const twice=e=>{if(!e.isPrimary)return false;const t=performance.now(),p=tap,g=p?t-p[2]:0,ok=p&&g>80&&g<450&&Math.hypot(e.clientX-p[0],e.clientY-p[1])<70;tap=ok?null:[e.clientX,e.clientY,t];return ok};
+$('gl').addEventListener('pointerdown',e=>{if(C.mode!='play')return;if(M.ok){if(twice(e))pause();return}drag=[e.clientX,e.clientY]});addEventListener('pointermove',e=>{if(drag&&!M.ok){C.x=clamp((e.clientX-drag[0])/80,-1,1);C.y=clamp(-(e.clientY-drag[1])/80,-1,1)}});addEventListener('pointerup',()=>{if(drag){drag=null;C.x=C.y=0}});
 function read(dt){if(M.ok){C.x=clamp(dz(M.rx-M.zx)/opt.lean,-1,1);C.y=clamp(dz(M.ry-M.zy)/opt.lean,-1,1)*(opt.inv?-1:1)}else if(!drag){const k=1-Math.exp(-dt*8),d=(a,b)=>(keys[a]?1:0)-(keys[b]?1:0);C.x=lerp(C.x,d('ArrowRight','ArrowLeft'),k);C.y=lerp(C.y,d('ArrowUp','ArrowDown'),k)}}
 /* ---- sound ---- */
 const hz=m=>440*2**((m-69)/12);

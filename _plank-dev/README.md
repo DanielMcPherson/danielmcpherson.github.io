@@ -10,7 +10,7 @@ Make him want to get on the board tomorrow morning, and keep him holding the pla
 
 - **One sentence of rules, fun within five seconds.** He is mid-plank and can't read or think hard.
 - **Hands-free.** After Start, everything is lean left, right, forward, back. No taps, no buttons, no aiming at small things.
-- **Continuous.** Mistakes are funny and cost a little. **Nothing ends the run except him putting the board down.** No losing, no opponent winning on points, no game over, no starting again. Reward and cheer the time held.
+- **Continuous.** Mistakes are funny and cost a little. **Nothing ends or interrupts the run except him putting the board down or double-tapping.** Sweat drips on the phone and counts as a touch, so a single tap must do nothing. No losing, no opponent winning on points, no game over, no starting again. Reward and cheer the time held.
 - **Plan for 2 to 3 minutes,** still interesting at 5. When the plank goal is reached, something surprising starts and pulls him through another 15 to 30 seconds. He liked this in Plank the Halls more than anything else.
 - **A reason to come back:** a saved world, collections, unlocks, recurring characters. Progress must survive closing the page.
 - **Depth from content, humor and discovery,** not from complicated controls.
