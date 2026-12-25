@@ -18,8 +18,9 @@ const angle=()=>screen.orientation?.angle??(window.orientation||0);
 function onMotion(e){const g=e.accelerationIncludingGravity;if(!g||g.x==null||g.z==null)return;const now=performance.now(),k=1-Math.exp(-Math.min(.1,(now-M.last)/1000||.016)*14),v=[g.x,g.y,g.z];M.last=now;M.g=M.ok?M.g.map((q,i)=>lerp(q,v[i],k)):v;M.ok=true;aim()}
 function aim(){const a=angle();[M.rx,M.ry]=leanFrom(...M.g,a);if(M.zero)[M.zx,M.zy]=leanFrom(...M.zero,a)}
 const dz=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.35);
-function dropped(dt){const x=M.rx-M.zx,y=M.ry-M.zy,m=Math.hypot(x,y);M.far=m>Math.max(20,opt.lean*2)?M.far+dt:0;if(M.far>.8)return .8;M.hist.push([x,y,dt]);let tot=0;for(let i=M.hist.length;i--;){tot+=M.hist[i][2];if(tot>3.2){M.hist.splice(0,i);break}}
- if(tot>=3&&m>4){const xs=M.hist.map(h=>h[0]),ys=M.hist.map(h=>h[1]);if(Math.max(...xs)-Math.min(...xs)<.25&&Math.max(...ys)-Math.min(...ys)<.25)return 3}return 0}
+/* Leaning hard, or resting against the board's stop for a while, must never end a plank: be slow and sure. */
+function dropped(dt){const x=M.rx-M.zx,y=M.ry-M.zy,m=Math.hypot(x,y);M.far=m>Math.max(40,opt.lean*3)?M.far+dt:0;if(M.far>2.5)return 2.5;M.hist.push([x,y,dt]);let tot=0;for(let i=M.hist.length;i--;){tot+=M.hist[i][2];if(tot>12.4){M.hist.splice(0,i);break}}
+ if(tot>=12&&m>4){const xs=M.hist.map(h=>h[0]),ys=M.hist.map(h=>h[1]);if(Math.max(...xs)-Math.min(...xs)<.2&&Math.max(...ys)-Math.min(...ys)<.2)return 12}return 0}
 /* ---- mouse, touch, keys for the desk ---- */
 const keys={};let drag=null;addEventListener('keydown',e=>{keys[e.key]=1;if(e.key=='Escape')pause()});addEventListener('keyup',e=>keys[e.key]=0);
 $('gl').addEventListener('pointerdown',e=>{if(C.mode!='play')return;if(M.ok){pause();return}drag=[e.clientX,e.clientY]});addEventListener('pointermove',e=>{if(drag&&!M.ok){C.x=clamp((e.clientX-drag[0])/80,-1,1);C.y=clamp(-(e.clientY-drag[1])/80,-1,1)}});addEventListener('pointerup',()=>{if(drag){drag=null;C.x=C.y=0}});

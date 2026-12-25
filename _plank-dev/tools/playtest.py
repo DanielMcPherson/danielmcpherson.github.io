@@ -24,7 +24,7 @@ async def main():
       if await g.evaluate('__g.C.mode')=='play': break
     for n,t,f in [('level','[3,-5]',lambda x,y:abs(x)<.2 and abs(y)<.2),('right','[12,-5]',lambda x,y:x>.6),('left','[-6,-5]',lambda x,y:x<-.6),('forward','[3,4]',lambda x,y:y>.6),('back','[3,-14]',lambda x,y:y<-.6)]:
       await g.evaluate(f'tilt={t}');await g.wait_for_timeout(4000);x,y=await g.evaluate('[__g.C.x,__g.C.y]');ok('tilt '+n,f(x,y),f'{x:.2f} {y:.2f}')
-    await g.evaluate('tilt=[14,-5];wob=0');await g.wait_for_timeout(14000);ok('put down ends the plank',await g.evaluate('__g.C.mode')=='done')
+    await g.evaluate('tilt=[14,-5];wob=.4');await g.wait_for_timeout(9000);ok('a long hard lean does not end the plank',await g.evaluate('__g.C.mode')=='play');await g.evaluate('wob=0');await g.wait_for_timeout(24000);ok('put down ends the plank',await g.evaluate('__g.C.mode')=='done')
     q="JSON.stringify(Object.keys(localStorage).filter(k=>k.endsWith('.save')).map(k=>localStorage[k]))";s=await g.evaluate(q);await g.goto(U);await g.wait_for_timeout(800);ok('save survives a reload',len(s)>4 and await g.evaluate(q)==s,s[:120]);ok('tilt run without page errors',not errs,' | '.join(errs[:3]));await b.close()
   print('Pictures in',o,'- look at them.');sys.exit(bool(bad))
 asyncio.run(main())

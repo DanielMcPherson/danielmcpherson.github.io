@@ -191,8 +191,8 @@ function onMotion(e){const g=e.accelerationIncludingGravity;if(!g||g.x==null||g.
 function aim(){const a=angle();[M.rx,M.ry]=leanFrom(...M.g,a);if(M.zero)[M.zx,M.zy]=leanFrom(...M.zero,a)}
 function readTilt(){if(!M.ok)return;const x=M.rx-M.zx,f=M.ry-M.zy,dz=v=>Math.sign(v)*Math.max(0,Math.abs(v)-.35);S.tx=clamp(dz(x)/opt.lean,-1,1);S.ty=clamp(dz(f)/opt.lean,-1,1)*(opt.inv?1:-1);S.ty=S.ty||0}
 /* off the board: tipped far past play range, or resting at an angle with no human wobble */
-function dropped(dt){if(!M.ok)return 0;const x=M.rx-M.zx,y=M.ry-M.zy,m=Math.hypot(x,y);M.far=m>Math.max(20,opt.lean*2)?(M.far||0)+dt:0;if(M.far>.8)return .8;M.hist.push([x,y,dt]);let tot=0;for(let i=M.hist.length;i--;){tot+=M.hist[i][2];if(tot>3.2){M.hist.splice(0,i);break}}
- if(tot>=3&&m>4){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const h of M.hist){a=Math.min(a,h[0]);b=Math.max(b,h[0]);c=Math.min(c,h[1]);d=Math.max(d,h[1])}if(b-a<.25&&d-c<.25)return 3}return 0}
+function dropped(dt){if(!M.ok)return 0;const x=M.rx-M.zx,y=M.ry-M.zy,m=Math.hypot(x,y);M.far=m>Math.max(40,opt.lean*3)?(M.far||0)+dt:0;if(M.far>2.5)return 2.5;M.hist.push([x,y,dt]);let tot=0;for(let i=M.hist.length;i--;){tot+=M.hist[i][2];if(tot>12.4){M.hist.splice(0,i);break}}
+ if(tot>=12&&m>4){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const h of M.hist){a=Math.min(a,h[0]);b=Math.max(b,h[0]);c=Math.min(c,h[1]);d=Math.max(d,h[1])}if(b-a<.2&&d-c<.2)return 12}return 0}
 /* fallback: drag or arrow keys */
 const keys={};let drag=null;addEventListener('keydown',e=>{keys[e.key]=1;if(S.mode=='play'&&(e.key=='Escape'))pause()});addEventListener('keyup',e=>keys[e.key]=0);
 $('gl').addEventListener('pointerdown',e=>{if(S.mode!='play')return;if(M.ok){pause();return}drag=[e.clientX,e.clientY]});addEventListener('pointermove',e=>{if(drag&&!M.ok){S.tx=clamp((e.clientX-drag[0])/90,-1,1);S.ty=clamp(-(e.clientY-drag[1])/90,-1,1)}});addEventListener('pointerup',()=>{if(drag){drag=null;S.tx=S.ty=0}});

@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),T=THREE,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=
 const rng=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296},R=Math.random,pick=a=>a[(R()*a.length)|0];
 const mmss=s=>{s=Math.max(0,Math.floor(s));return(s/60|0)+':'+String(s%60).padStart(2,'0')};
 /* ---------- tuning ---------- */
-const S0=.25,GROW=.0044,SPEED=3.5,BONUS=30;
+const S0=.25,GROW=.0054,SPEED=3.5,BONUS=30;
 /* ---------- cities ---------- */
 const CITY=[
  {name:'Pinchwater Bay',sky:'#8fdbe6',fog:'#d3f1ec',sand:'#f7dfa6',sea:'#12a0ae',land:'#a4cd78',road:'#7d8193',walk:'#d8995a',leaf:'#3fa05a',roof:null,amb:2.3,sunI:2.7,sunC:'#fff0d0',glow:'#fff2b8',marks:['the prize sandcastle','the giant ice cream','the lighthouse','the Ferris wheel','Crab Shack Tower']},
@@ -85,7 +85,7 @@ function loadCity(ci,dead){const c=CITY[ci];if(ci!=cityI){meshes.forEach(m=>{sce
   const mk=(key,o,list,tints,mark)=>{const[l,g]=build(key,c),ms=[l&&new T.InstancedMesh(l,lit,list.length),g&&new T.InstancedMesh(g,glow,list.length)].filter(Boolean);ms.forEach((m,i)=>{m.castShadow=i==0;m.receiveShadow=i==0&&o>1;m.frustumCulled=false;scene.add(m);meshes.push(m)});
    list.forEach(q=>{q.id=objs.indexOf(q);q.tint=tints[(r()*tints.length)|0];q.col=new T.Color(q.tint)});ms[0].setColorAt(0,COL.set('#fff'));groups.push({o,list,ms})};
   const marks=MARKS.map((o,i)=>{const rad=[14,44,250,640,1180][i],q=[.55,-.5,.62,-.42,.05][i]*(ci==1?-1:1);const m={k:'m'+i,o,x:Math.sin(q)*rad,z:-Math.cos(q)*rad,rot:0,mark:i,name:c.marks[i]};objs.push(m);return m});
-  const lists=KINDS.map(([k,o,n,name,t,veh])=>{const list=[];for(let i=0;i<n*1.25;i++)for(let tr=0;tr<14;tr++){let rad=clamp(o*17,1.9,1e9)*Math.exp((r()+r()-1)*.62),q=(r()*2-1)*1.32,rot=o<4?r()*TAU:-q;
+  const lists=KINDS.map(([k,o,n,name,t,veh])=>{const list=[];for(let i=0;i<n*1.25;i++)for(let tr=0;tr<14;tr++){let rad=clamp(o*17,1.9,1e9)*Math.exp((r()+r()-1)*1.05),q=(r()*2-1)*1.32,rot=o<4?r()*TAU:-q;
      if(veh){rad=ROADS.reduce((a,b)=>Math.abs(b-rad*(.7+r()*.6))<Math.abs(a-rad)?b:a)*(r()<.5?.988:1.012);rot=-q+Math.PI/2+(r()<.5?Math.PI:0)}
      else if(o>3){if(rad<56+o)rad=56+o+r()*o*3;if(ROADS.some(d=>Math.abs(d-rad)<d*.03+o*.42)&&tr<11)continue}
      const x=Math.sin(q)*rad,z=-Math.cos(q)*rad;if(z>-.9||!free(x,z,o))continue;const m={k,o,x,z,rot,name};objs.push(m);list.push(m);break}return list});
@@ -95,7 +95,7 @@ function loadCity(ci,dead){const c=CITY[ci];if(ci!=cityI){meshes.forEach(m=>{sce
 const put=()=>{dirty=true};
 /* only what the camera can see goes to the graphics chip */
 function cull(){dirty=false;const Z=G.cam,wide=Math.max(.42,cam.aspect*.62);const vis=o=>{const dz=G.z-o.z,dx=Math.abs(o.x-G.x),D=Math.max(Z*4,Math.hypot(dx,dz+Z*10));return dz>-Z*9-o.o&&dx<(dz+Z*13)*wide+o.o*1.2+Z*2.5&&o.o/D>.0045};
- for(const g of groups){let n=0;if(g.o>Z*.05)for(const o of g.list){if(o.dead||!vis(o))continue;DUM.position.set(o.x+(o.sh>0?Math.sin(o.sh*70)*o.o*.04:0),0,o.z);DUM.rotation.set(0,o.rot,o.sh>0?Math.sin(o.sh*50)*.07:0);DUM.scale.setScalar(1);DUM.updateMatrix();for(const m of g.ms)m.setMatrixAt(n,DUM.matrix);g.ms[0].setColorAt(n,o.col);n++}
+ for(const g of groups){let n=0;if(g.o>Z*.05)for(const o of g.list){if(o.dead||!vis(o))continue;DUM.position.set(o.x+(o.sh>0?Math.sin(o.sh*70)*o.o*.04:0),0,o.z);DUM.rotation.set(0,o.rot,o.sh>0?Math.sin(o.sh*50)*.07:0);DUM.scale.setScalar(o.born>0?1-(o.born/.45)**2:1);DUM.updateMatrix();for(const m of g.ms)m.setMatrixAt(n,DUM.matrix);g.ms[0].setColorAt(n,o.col);n++}
   for(const m of g.ms){m.count=n;m.visible=n>0;m.instanceMatrix.needsUpdate=true}g.ms[0].instanceColor.needsUpdate=true;g.ms[0].castShadow=g.o>Z*.09&&g.o<Z*60}
  let n=0;for(const o of objs)if(o.dead&&o.o>Z*.12&&vis(o)){DUM.position.set(o.x,0,o.z);DUM.rotation.set(0,o.id,0);DUM.scale.setScalar(o.o);DUM.updateMatrix();rub.setMatrixAt(n++,DUM.matrix)}rub.count=n;rub.instanceMatrix.needsUpdate=true}
 const flush=()=>{};
@@ -130,7 +130,7 @@ const G={hungry:1,S:S0,x:0,z:-1.4,vx:0,vz:0,combo:0,ct:0,n:0,phase:0,stun:0,shak
  save:{v:1,cur:0,open:1,troph:[],chef:0,runs:0,long:0,c:{}}};
 const cs=()=>G.save.c[cityI];
 function keep(remote){const s=G.save;s.cur=cityI;s.c[cityI]=Object.assign(s.c[cityI]||{},{S:+G.S.toFixed(4),x:+G.x.toFixed(2),z:+G.z.toFixed(2),dead:bits()});C.save(s,remote)}
-function enter(ci,fresh){const s=G.save.c[ci],ok=s&&!fresh&&!s.done;loadCity(ci,ok?s.dead:null);G.S=G.cam=ok?s.S:S0;G.x=ok?s.x:0;G.z=ok?s.z:-1.4;G.vx=G.vz=0;atk.forEach(kill);units.forEach(u=>{u.on=false;u.g.visible=false;u.wait=3+R()*6});if(!ok)G.save.c[ci]={S:S0,x:0,z:-1.4,dead:''}}
+function enter(ci,fresh){const s=G.save.c[ci],ok=s&&!fresh&&!s.done;loadCity(ci,ok?s.dead:null);G.S=G.cam=ok?s.S:S0;G.x=ok?s.x:0;G.z=ok?s.z:-1.4;G.vx=G.vz=0;atk.forEach(kill);units.forEach(u=>{u.on=false;u.g.visible=false;u.wait=3+R()*6});stock(0,true);if(!ok)G.save.c[ci]={S:S0,x:0,z:-1.4,dead:''}}
 const sizeI=s=>{let i=0;while(i<SIZES.length-1&&s>=SIZES[i+1][0])i++;return i},sizeName=s=>SIZES[sizeI(s)][1];
 function setCrave(){const d=new Date(),r=rng(d.getFullYear()*400+d.getMonth()*31+d.getDate()+G.save.runs*7);for(let i=0;i<5;i++)r();const c=KINDS.filter(k=>k[1]>G.S*.45&&k[1]<G.S*2.4&&objs.filter(o=>o.k==k[0]&&!o.dead).length>=9);G.crave=c.length?{k:c[(r()*c.length)|0],n:0,need:6}:null}
 function start(){enter(G.save.cur);Object.assign(G,{combo:0,ct:0,n:0,phase:0,stun:0,shake:0,atkT:13,said:{},chef:null,frenzy:0,from:G.S,molt:0,nx:14,flash:0,stars:0,newT:[]});chef.visible=false;setCrave();G.save.runs++;wear();pop('Snack time!','#ffd23f',1.4);newsT=0;G.lastNews=''}
@@ -159,7 +159,7 @@ function bot(){let bx=0,bz=0,best=-1;for(const o of objs){if(o.dead||o.o>G.S*1.1
  let l=Math.hypot(bx,bz)||1;bx/=l;bz/=l;for(const a of atk)if(a.on&&a.t>.25){const dx=G.x-a.x,dz=G.z-a.z,d=Math.hypot(dx,dz)||1;if(d<a.rad+G.S*.55){bx=bx*.2+dx/d*1.5;bz=bz*.2+dz/d*1.5}}l=Math.max(1,Math.hypot(bx,bz));const k=.16;C.x=lerp(C.x,bx/l,k);C.y=lerp(C.y,-bz/l,k)}
 let clock=0,saveT=0,snapT=0,side=0;
 function sim(dt){const S=G.S,live=C.mode=='play',t=C.time||0;
- if(!live||window.__BOT)bot();if(G.stun>0)G.stun-=dt;const m=Math.hypot(C.x,C.y),k=m>1?1/m:1,sp=S*SPEED*(G.stun>0?0:1);G.vx=lerp(G.vx,C.x*k*sp,1-Math.exp(-dt*8));G.vz=lerp(G.vz,-C.y*k*sp,1-Math.exp(-dt*8));G.x+=G.vx*dt;G.z+=G.vz*dt;G.z=Math.min(G.z,-.2+S*.3);const rr=Math.hypot(G.x,G.z);if(rr>1550){G.x*=1550/rr;G.z*=1550/rr}
+ if(!live||window.__BOT)bot();if(G.stun>0)G.stun-=dt;const m=Math.hypot(C.x,C.y),k=m>1?1/m:1,sp=S*SPEED*(G.stun>0?0:1);G.vx=lerp(G.vx,C.x*k*sp,1-Math.exp(-dt*8));G.vz=lerp(G.vz,-C.y*k*sp,1-Math.exp(-dt*8));G.x+=G.vx*dt;G.z+=G.vz*dt;G.z=Math.min(G.z,-.2+S*.3);
  if((G.ct-=dt)<0)G.combo=0;
  /* claws: walk over small things, snap at big ones, bump off giants */
  let near=null,nd=1e9;for(const o of objs){if(o.dead)continue;const dx=o.x-G.x,dz=o.z-G.z,ad=Math.abs(dx)+Math.abs(dz);if(ad>S*4+o.o*2)continue;const d=Math.hypot(dx,dz),q=o.o/S;if(o.sh>0){o.sh-=dt;put(o)}
@@ -170,7 +170,7 @@ function sim(dt){const S=G.S,live=C.mode=='play',t=C.time||0;
   if(tg==cf){cf.hp--;cf.hurt=.2;C.fx('chomp');chunks(cf.x,cf.z,S*.5,S*2,'#ffd23f',2);if(cf.hp%9==0&&cf.hp>0){const q=Math.atan2(cf.z-G.z,cf.x-G.x)+(R()-.5)*1.6;cf.hop=.7;cf.sx=cf.x;cf.sz=cf.z;cf.tx=G.x+Math.cos(q)*S*4.2;cf.tz=Math.min(-S,G.z+Math.sin(q)*S*4.2)}if(cf.hp<=0){G.chef=null;chef.visible=false;chunks(cf.x,cf.z,S*1.6,S*3,'#ffffff',40);G.shake=1;G.save.chef++;hat.visible=true;grow(.1);C.fx('trophy');pop('Chef Beurre defeated!','#8dffb0',2.4);news(G.save.chef>1?`Chef Beurre defeated again. That makes ${G.save.chef}`:'Crab steals chef\'s hat, looks great')}}
   else if(tg.g){tg.on=false;tg.g.visible=false;tg.wait=5+R()*5;chunks(tg.x,tg.z,S*.55,S*.5,'#93a468',10);G.n++;grow(.008);C.fx('crunch',.8);if(!G.said.tank){G.said.tank=1;news('Crab enjoys crunchy metal snack')}}
   else{tg.hp++;tg.sh=.22;C.fx('chomp');if(tg.hp>=Math.ceil(tg.o/S*4.2))smash(tg)}}
- if(!live)return;
+ stock(dt);if(!live)return;
  /* defenders */
  const calm=G.phase==2||G.molt>0,tier=S<.95?0:S<2.8?1:S<9?2:3;
  G.atkT-=dt;if(G.atkT<0&&!calm&&!cf){G.atkT=lerp(6.2,3.4,clamp(t/120,0,1));strike(G.x+G.vx*.55,G.z+G.vz*.55,tier);if(!G.said['a'+tier]){G.said['a'+tier]=1;news(['Seagull takes crab personally','Lifeguards deploy water balloons','City responds with giant lemons','Operation Melted Butter begins'][tier])}}
@@ -187,9 +187,19 @@ function sim(dt){const S=G.S,live=C.mode=='play',t=C.time||0;
  if((G.nx-=dt)<0){G.nx=15+R()*6;const l=NEWS.filter(n=>S>=n[0]).pop()[1];news(pick(l))}
  if(G.molt>0&&(G.molt-=dt)<=0)molt();if((saveT+=dt)>4){saveT=0;keep(false)}}
 
+/* ---------- food everywhere ----------
+   Like a growing hole: wherever the crab wanders there is always a mix of snacks, mouthfuls and things still too big.
+   Eaten or far-off objects are moved to just ahead of the crab, in sizes that suit it, and pop up out of the ground. */
+let stockT=0;
+function stock(dt,first){if((stockT-=dt)>0&&!first)return;stockT=.2;const S=G.S,nearO=[];let a=0,b=0,c=0;for(const o of objs){if(o.dead)continue;const d=Math.hypot(o.x-G.x,o.z-G.z);if(d<S*30+o.o)nearO.push(o);if(d<S*17){const q=o.o/S;if(q>.2&&q<.55)a++;else if(q>=.55&&q<1.15)b++;else if(q>=1.15&&q<4)c++}}
+ const want=[[.2,.55,17-a],[.55,1.15,9-b],[1.15,4,5-c]],sp=Math.hypot(G.vx,G.vz)/(S*SPEED),dir=Math.atan2(G.vx,-G.vz);
+ for(const[lo,hi,miss]of want)for(let n=Math.min(miss,first?20:5);n>0;n--){let gs=groups.filter(g=>g.list.length>1&&g.o>=S*lo&&g.o<S*hi);if(!gs.length&&lo<1)gs=groups.filter(g=>g.list.length>1&&g.o<S*hi).slice(-2);if(!gs.length)break;
+  const g=pick(gs);let o=null,far=S*34;for(let k=0;k<g.list.length;k++){const q=g.list[(k+(R()*7|0))%g.list.length];if(q.dead){o=q;break}const d=Math.hypot(q.x-G.x,q.z-G.z);if(d>far){far=d;o=q}}if(!o)continue;
+  for(let tr=0;tr<9;tr++){const q=first||sp<.3?R()*TAU:dir+(R()+R()-1)*.95,d=S*(first?2.5+R()*13:9+R()*8)+o.o*.5,x=G.x+Math.sin(q)*d,z=G.z-Math.cos(q)*d;if(z>-.5-o.o*.5||nearO.some(p=>Math.hypot(p.x-x,p.z-z)<(p.o+o.o)*.55))continue;Object.assign(o,{x,z,rot:o.o<4?R()*TAU:(R()*4|0)*TAU/4,dead:false,hp:0,sh:0,born:first?0:.45});nearO.push(o);dirty=true;break}}}
+
 /* ---------- drawing ---------- */
 const v3=new T.Vector3(),v4=new T.Vector3(),UP=new T.Vector3(0,1,0),TMPQ=new T.Quaternion();
-function draw(dt){clock+=dt;if(dirty||(cullT-=dt)<0){cullT=.15;cull()}G.cam=lerp(G.cam,G.S,1-Math.exp(-dt*3));const S=G.S,Z=G.cam,sp=Math.hypot(G.vx,G.vz)/(S*SPEED);G.shake=Math.max(0,G.shake-dt*2.2);G.flash=Math.max(0,G.flash-dt*1.6);
+function draw(dt){clock+=dt;for(const o of objs)if(o.born>0){o.born-=dt;dirty=true}if(dirty||(cullT-=dt)<0){cullT=.15;cull()}G.cam=lerp(G.cam,G.S,1-Math.exp(-dt*3));const S=G.S,Z=G.cam,sp=Math.hypot(G.vx,G.vz)/(S*SPEED);G.shake=Math.max(0,G.shake-dt*2.2);G.flash=Math.max(0,G.flash-dt*1.6);
  crab.position.set(G.x,0,G.z);crab.scale.setScalar(S);const f=clock*(9+sp*12);bod.position.y=.03+Math.abs(Math.sin(f))*.05*sp;bod.rotation.set(G.vz/(S*SPEED)*-.1,G.vx/(S*SPEED)*.28,-G.vx/(S*SPEED)*.12);if(G.stun>0){bod.rotation.z=(.95-G.stun)*TAU/.95;bod.position.y+=Math.sin((.95-G.stun)/.95*3.14)*.8}
  const gold=G.phase==2&&C.mode=='play';lit.emissive.set('#000');legs.forEach(l=>{const q=f+l.i*2.1+(l.s>0?1.6:0);l.rotation.z=l.s*(.08+Math.sin(q)*.24*(.15+sp));l.rotation.y=l.s*(.35-.35*l.i)+Math.cos(q)*.3*sp});
  let ex=clamp(G.vx/(S*3),-1,1),ez=clamp(G.vz/(S*3),-1,1);eyes.forEach((e,i)=>{e.p.position.set(ex*.05,.24-ez*.0+(ez<0?.035:-.01),.075);e.scale.setScalar(G.stun>0?1.35:1);e.b.rotation.z=(i?1:-1)*(G.stun>0?-.4:.38);e.rotation.z=Math.sin(clock*4+i)*.06});
@@ -203,7 +213,8 @@ function draw(dt){clock+=dt;if(dirty||(cullT-=dt)<0){cullT=.15;cull()}G.cam=lerp
  for(const p of puffs)if(p.l>0){p.l-=dt*1.9;p.m.scale.setScalar(p.s*(1.5-p.l*.9));p.m.material.opacity=clamp(p.l*.8,0,.8);p.m.position.y+=p.s*dt*.7;if(p.l<=0)p.m.visible=false}
  if(S<14)people.c.forEach((p,i)=>{const dx=p.x-G.x,dz=p.z-G.z,d=Math.hypot(dx,dz);const fear=Math.max(1.6+S*2.4,2.5);if(d<fear)p.run=1.5;if(p.run>0){p.run-=dt;const v=3+S*2;p.x+=dx/d*v*dt;p.z=Math.min(-1,p.z+dz/d*v*dt-dt*.5);p.a=Math.atan2(dx,dz)}DUM.position.set(p.x,p.run>0?Math.abs(Math.sin(clock*13+i))*.18:0,p.z);DUM.rotation.set(p.run>0?.18:0,p.a,p.run>0?Math.sin(clock*13+i)*.2:0);DUM.scale.setScalar(1);DUM.updateMatrix();people.m.setMatrixAt(i,DUM.matrix)}),people.m.instanceMatrix.needsUpdate=true;people.m.visible=S<14;
  /* ground layers */
- gFoam.scale.set(Z*60,Z*(.35+.12*Math.sin(clock*1.4)),1);gFoam.position.set(G.x,0,.5+Z*.1*Math.sin(clock*1.4));gSea.position.z=3000.45+Z*.1*Math.sin(clock*1.4);const lg=Math.log2(Z*7),k0=Math.floor(lg),fr=lg-k0;spec.forEach((m,i)=>{const tile=2**(k0+i),n=Z*64;m.scale.set(n,n,1);m.position.set(G.x,0,G.z);const t=m.material.map;t.repeat.set(n/tile,n/tile);t.offset.set(((G.x-n/2)/tile)%1,((-G.z-n/2)/tile)%1);m.material.opacity=(i?fr:1-fr)*.55});
+ /* the land has no edge */
+ gLand.position.set(G.x,0,Math.min(0,G.z+2500));gFoam.scale.set(Z*60,Z*(.35+.12*Math.sin(clock*1.4)),1);gFoam.position.set(G.x,0,.5+Z*.1*Math.sin(clock*1.4));gSea.position.z=3000.45+Z*.1*Math.sin(clock*1.4);const lg=Math.log2(Z*7),k0=Math.floor(lg),fr=lg-k0;spec.forEach((m,i)=>{const tile=2**(k0+i),n=Z*64;m.scale.set(n,n,1);m.position.set(G.x,0,G.z);const t=m.material.map;t.repeat.set(n/tile,n/tile);t.offset.set(((G.x-n/2)/tile)%1,((-G.z-n/2)/tile)%1);m.material.opacity=(i?fr:1-fr)*.55});
  shp.scale.set(Z*50,Z*50,1);shp.position.set(G.x,0,G.z);
  /* target arrow points at the next landmark; gold means you can eat it now */
  const mk=objs.find(o=>o.mark!=null&&!o.dead);arrow.visible=!!mk&&C.mode=='play'&&!G.chef&&G.stun<=0;if(mk){const dx=mk.x-G.x,dz=mk.z-G.z,q=Math.atan2(dx,-dz);arrow.position.set(G.x+Math.sin(q)*S*1.75,.02*S,G.z-Math.cos(q)*S*1.75);arrow.rotation.set(-Math.PI/2,0,-q);const e=mk.o<=S*1.2;arrow.scale.setScalar(S*(e?1.5+Math.sin(clock*8)*.2:1));arrow.material.color.set(e?'#ffd23f':'#ffffff');arrow.material.opacity=e?1:.6}
