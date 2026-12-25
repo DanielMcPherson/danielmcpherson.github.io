@@ -3,7 +3,6 @@ Only games listed in page/games.js are published. Folders in games/ that are not
 import shutil,os,json,hashlib,re
 R=os.path.dirname(os.path.abspath(__file__))+'/';O=R+'../plank/'
 dirs=re.findall(r"dir:'([a-z0-9-]+)'",open(R+'page/games.js').read())
-shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
 CSS='.allgames{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:9;padding:12px 16px;border-radius:12px;background:#000a;color:#fff;font-weight:700;text-decoration:none}'
 def assemble(d,out,site):
     shutil.copytree(R+'games/'+d,out);p=out+'/index.html';h=open(p).read()
@@ -16,6 +15,7 @@ def assemble(d,out,site):
     for a in A: h=h.replace(a,a+'<a class="allgames" href="../">All games</a>',1)
     open(p,'w').write(h)
 if __name__=='__main__':
+    shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
     for d in dirs: assemble(d,O+d,True);shutil.copy(R+f'page/{d}.jpg',O)
     for f in ('index.html','games.js','icon-192.png','icon-512.png'): shutil.copy(R+'page/'+f,O)
     json.dump({"name":"Plank games","short_name":"Plank","start_url":"./","scope":"./","display":"standalone","background_color":"#07424f","theme_color":"#07424f","icons":[{"src":f"icon-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":"any"} for s in (192,512)]},open(O+'manifest.webmanifest','w'))
