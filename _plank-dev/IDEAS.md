@@ -12,7 +12,7 @@ Pick what sounds most fun and most different from the last two games in `LOG.md`
 - **Junkyard crane:** swing a magnet and build something ridiculous that is saved between days.
 - **Fish:** go upstream, or up the food chain.
 - **Marble contraption:** tip a marble through a machine that gains a new section each day.
-- **Air hockey championship:** a ladder of opponents with personalities.
+- ~~**Air hockey championship:** a ladder of opponents with personalities.~~ Made as Sore Losers.
 
 ## Kinds of play he already enjoys on the board
 
