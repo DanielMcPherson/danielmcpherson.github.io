@@ -2,7 +2,7 @@
 
 ## Fixes after Daniel played (2026-12-25)
 - All games: the "board was put down" check fired after 3 seconds of steady tilt or 0.8 s of extreme lean, so hard leaning could end a plank. It now needs 12 seconds of stillness or 2.5 s past 40 degrees. The playtest checks for this.
-- Sore Losers: the puck was untouchable while it dropped, so his mallet ended up in front of it and he knocked it into his own goal. Now it lands beyond his reach, is live at once, and a puck behind the mallet hops to the front; his own touch can never score against him. Opponents have no score, so he can't lose. Every 30 seconds held is cheered.
+- Sore Losers: the puck was untouchable while it dropped, so his mallet ended up in front of it and he knocked it into his own goal. Now it lands beyond his reach, is live at once, and a freshly dropped puck that ends up behind the mallet hops to the front. Once it has been hit, own goals are possible, which he wants. Opponents have no score, so he can't lose. Every 30 seconds held is cheered.
 - Crabzilla: small food was only near the start, and walking straight inland starved the crab for 141 of 150 seconds. Food of every size now appears wherever the crab goes, and the land has no edge.
 
 ## Sore Losers (2026-12-25, published)
