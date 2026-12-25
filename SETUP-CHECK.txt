@@ -1,0 +1,20 @@
+Setup check, 2026-12-25
+
+Push access: yes (this file arrived by a push to the setup-check branch)
+fringe-club readable: yes
+WebFetch of https://danielmcpherson.github.io/plank/games.js: worked (HTTP 200)
+
+python3 _plank-dev/build.py (exit 0; git status showed no changes under plank/)
+  835be14b 20 files, published: crabzilla, plank-the-halls
+
+python3 _plank-dev/tools/playtest.py crabzilla (exit 0; last lines)
+  ok   put down ends the plank
+  ok   save survives a reload
+  ok   tilt run without page errors
+  Pictures in /tmp/plank/crabzilla - look at them.
+
+Installed: nothing (Playwright and Chromium were already present).
+Worked around:
+- The add_repo tool was not available in this session. The repositories were
+  already attached and cloned when it started, so those clones were used.
+- WebFetch was not available directly; it was used through the web-fetch agent.
