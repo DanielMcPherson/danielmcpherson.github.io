@@ -21,11 +21,44 @@ Make him want to get on the board tomorrow morning, and keep him holding the pla
 
 `page/plays.js` is added to every published game by `build.py`. It watches `window.__g.C` and logs each plank: game, start, seconds, goal, and whether he was on the board. He sees it on `plays.html`. If he has connected it, the log is also copied to his **private** repository `DanielMcPherson/plank-plays`. Clone that and run `python3 tools/plays.py <clone>` before choosing a game. If the repository is missing, empty or can't be reached, carry on without it.
 
-How to use it:
+How to use it (Daniel's own instruction: get a general idea of the themes and styles of play that motivate him, never clone the most played game, and keep coming up with new ideas):
 - Time held past the goal and coming back on other days say the most. Total time favors older games, and every new game gets a novelty play or two, so compare fairly.
-- Look for what the favorites share (steering through a world, a collection, humor, the surprise at the end) and use that in something new. Don't make a sequel or a reskin.
-- A few planks prove little. Until there are about 15 across 3 or more games, treat it as a hint. Roughly one game in four should ignore it and try something unlike anything here, or the games will all become one game.
+- Take away qualities, not games: "a place that changes as he goes", "characters who react", "a surprise at the end". Put them in a new setting with a new thing to do.
+- A new idea with a new body challenge (next section) beats a safe one. If the history and variety pull apart, choose variety.
+- A few planks prove little. Until there are about 15 across 3 or more games, treat it as a hint. Roughly one game in four should ignore it entirely.
+- A pattern he plays less may just be harder. Don't drop it; make it more fun.
 - Note in `LOG.md` how the numbers shaped the choice in general words only ("steering games hold him longest"). Never copy the log, dates or times into this public repository.
+
+## How his body should move
+
+Choose the movement first, then the game that makes it natural. Each game has one main pattern and usually a second one for contrast. **The main pattern must differ from the last two games in `LOG.md`**, and all of them should come around over time. Write the pattern in the game's log entry.
+
+| Pattern | What he does | Game verbs that ask for it |
+|---|---|---|
+| Steady hold | Level and still for 5 to 10 seconds, then a break | winch, balance, aim, photograph, sneak, pour |
+| Off-center hold | Part lean to a side, front, back or corner, held 5 to 8 seconds | beam, pull, bank a long turn, shield, fill |
+| Slow circles | Smooth rounds, 4 to 6 seconds each, both directions | stir, wind, orbit, polish, spin up |
+| Slow sweeps | Side to side or front to back, 3 to 5 seconds each way | paint, mow, swing, row, scan |
+| Diagonals | Corner to corner, figure eights | weave, lace, carve, skate |
+| Steady against a push | The game drifts or gusts; he answers with small corrections | wind, waves, a wobbling load |
+| Following a line | Continuous gentle steering | drive, fly |
+| Quick shifts | Fast changes of side. Use as short spice, not the main thing | dodge, hit |
+
+Rules for all of them:
+- **Smooth earns more than fast.** Never reward jerking, shaking or slamming the board to its stop. Useful targets sit between 30% and 80% of full lean.
+- **Alternate effort and ease.** After a hold or a hard stretch, give 5 to 10 seconds of easy, near-level play.
+- **Balance the sides.** Over two minutes, left and right (and both circle directions) should come out about even. Check this in the bot run.
+- **Holds build in small wins.** Show the hold filling up. A slip slows or drains it a little and never resets it.
+- **A tilted hold must stay under 10 seconds.** The engine takes 12 seconds of tilted, near-perfect stillness as the board having been put down.
+- **Get easier to steer as he tires.** Form fades late in a plank, so the surprise after the goal should be exciting but need only gentle movement.
+- **The board can't see his hips.** Don't claim to judge form. A rare, friendly line in the game's own voice ("hips level, breathe") is fine. Never push him to go on or scold him for stopping.
+
+Why (checked December 2026; mostly small lab studies of muscle activity, so a guide and not proof of results):
+- Slow circles on a ball ("stir the pot") reached very high activity in the front and side abdominals: https://pubmed.ncbi.nlm.nih.gov/28922049/
+- Unstable surfaces raise core muscle activity moderately: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11055131/
+- Isometric training built more core stiffness than dynamic training (Lee and McGill 2015), and McGill favors repeated holds of about 10 seconds.
+- Upper-back posture shifts and the front abdominals tire by the end of a long plank: https://bmcsportsscimedrehabil.biomedcentral.com/counter/pdf/10.1186/s13102-023-00668-6.pdf
+- The rest periods, angles, timings of sweeps and balance rule are our own judgment from these. Adjust them if he says something feels wrong.
 
 ## Rules
 
