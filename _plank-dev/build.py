@@ -12,12 +12,13 @@ def assemble(d,out,site):
     A=['id="menu"><div>','id="done" hidden><div>']
     assert '</style>' in h and all(a in h for a in A),d+': index.html must keep the shared menu and done panels'
     h=h.replace('</style>',CSS+'\n</style><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest">',1)
+    h=h.replace('</head>',f'<script src="../plays.js" data-game="{d}" defer></script></head>',1);assert 'plays.js' in h,d
     for a in A: h=h.replace(a,a+'<a class="allgames" href="../">All games</a>',1)
     open(p,'w').write(h)
 if __name__=='__main__':
     shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
     for d in dirs: assemble(d,O+d,True);shutil.copy(R+f'page/{d}.jpg',O)
-    for f in ('index.html','games.js','icon-192.png','icon-512.png'): shutil.copy(R+'page/'+f,O)
+    for f in ('index.html','games.js','plays.js','plays.html','icon-192.png','icon-512.png'): shutil.copy(R+'page/'+f,O)
     json.dump({"name":"Plank games","short_name":"Plank","start_url":"./","scope":"./","display":"standalone","background_color":"#07424f","theme_color":"#07424f","icons":[{"src":f"icon-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":"any"} for s in (192,512)]},open(O+'manifest.webmanifest','w'))
     files=sorted(os.path.relpath(os.path.join(r,f),O) for r,_,fs in os.walk(O) for f in fs if f!='sw.js')
     v=hashlib.sha1(b''.join(open(O+f,'rb').read() for f in files)).hexdigest()[:8]

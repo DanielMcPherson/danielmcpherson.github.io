@@ -17,6 +17,16 @@ Make him want to get on the board tomorrow morning, and keep him holding the pla
 - **Each game its own look and feel.** Choose a distinct setting, palette, typeface and sound. Don't reskin the last one.
 - Ideas here are suggestions. Use your own judgment and put your own spin on them.
 
+## What he actually plays
+
+`page/plays.js` is added to every published game by `build.py`. It watches `window.__g.C` and logs each plank: game, start, seconds, goal, and whether he was on the board. He sees it on `plays.html`. If he has connected it, the log is also copied to his **private** repository `DanielMcPherson/plank-plays`. Clone that and run `python3 tools/plays.py <clone>` before choosing a game. If the repository is missing, empty or can't be reached, carry on without it.
+
+How to use it:
+- Time held past the goal and coming back on other days say the most. Total time favors older games, and every new game gets a novelty play or two, so compare fairly.
+- Look for what the favorites share (steering through a world, a collection, humor, the surprise at the end) and use that in something new. Don't make a sequel or a reskin.
+- A few planks prove little. Until there are about 15 across 3 or more games, treat it as a hint. Roughly one game in four should ignore it and try something unlike anything here, or the games will all become one game.
+- Note in `LOG.md` how the numbers shaped the choice in general words only ("steering games hold him longest"). Never copy the log, dates or times into this public repository.
+
 ## Rules
 
 - This repository is public. Only commit art, fonts and sound you made or that are free to redistribute (OFL fonts, for example). Never commit purchased assets, and no personal details.

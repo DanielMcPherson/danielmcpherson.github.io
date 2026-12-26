@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Play history</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#07424f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Sansita;font-weight:700;src:url(crabzilla/sansita-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Sansita Swashed";font-weight:800;src:url(crabzilla/sansita-swashed-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#07424f;color:#fff8ea;font:700 17px/1.4 Sansita,"Trebuchet MS",sans-serif;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+main{max-width:560px;margin:auto}h1,h2{font-family:"Sansita Swashed",Sansita,Georgia,serif;font-weight:800;line-height:1.05;margin:0}h1{font-size:42px;margin:16px 0}h2{font-size:26px;margin-top:32px}
+a{color:#ffd23f}p{margin:8px 0}[hidden]{display:none!important}
+.g{background:#0b5a6b;border-radius:14px;padding:12px 16px;margin-top:10px}.g b{font-size:21px}.g p{margin:2px 0 0}
+label{display:block;margin-top:14px}input{display:block;width:100%;margin-top:4px;padding:12px;border:2px solid #fff6;border-radius:10px;background:#042a33;color:inherit;font:16px/1.3 ui-monospace,monospace}
+button{margin-top:16px;padding:13px 20px;border:0;border-radius:12px;background:#ffd23f;color:#042a33;font:inherit}button.q{background:#0b5a6b;color:inherit}:focus-visible{outline:3px solid #fff}
+#msg{color:#ffd23f}
+</style></head><body><main><a href="./">All games</a><h1>Play history</h1><div id="list"></div>
+<h2>Weekly game maker</h2><p id="state"></p>
+<form id="form"><p>Connect a private GitHub repository and each plank is copied there, so the weekly task can see which games you like.</p>
+<label>Repository<input id="repo" value="DanielMcPherson/plank-plays" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>Token<input id="token" type="password" autocomplete="off"></label><button>Connect</button></form>
+<div id="on"><button id="now">Copy now</button> <button id="off" class="q">Disconnect</button></div><p id="msg" role="status"></p></main>
+<script src="games.js"></script><script src="plays.js"></script>
+<script>
+const $=i=>document.getElementById(i),t=s=>(s/60|0)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function draw(){const l=Plays.load(),box=$('list');box.textContent='';const rows=GAMES.map(g=>{const p=l.plays.filter(x=>x.game==g.dir&&x.board);return{g,p,sum:p.reduce((a,x)=>a+x.secs,0)}}).filter(r=>r.p.length).sort((a,b)=>b.sum-a.sum);
+ if(!rows.length){const p=document.createElement('p');p.textContent='Nothing yet. Your next plank on the board will show up here.';box.append(p)}
+ for(const r of rows){const d=document.createElement('div');d.className='g';const b=document.createElement('b');b.textContent=r.g.name;const p=document.createElement('p'),days=new Set(r.p.map(x=>new Date(x.at).toDateString())).size;p.textContent=`${t(r.sum)} in ${r.p.length} plank${r.p.length>1?'s':''} on ${days} day${days>1?'s':''}. Longest ${t(Math.max(...r.p.map(x=>x.secs)))}.`;d.append(b,p);box.append(d)}
+ const n=Plays.net();$('form').hidden=!!n;$('on').hidden=!n;$('state').hidden=!n;if(n)$('state').textContent=n.err||`Connected to ${n.repo}. Last copied ${n.ok?new Date(n.ok).toLocaleString():'never'}.`}
+$('form').onsubmit=async e=>{e.preventDefault();$('msg').textContent='Connecting…';const r=await Plays.connect($('repo').value,$('token').value);$('msg').textContent=r||'Connected.';if(!r)$('token').value='';draw()};
+$('now').onclick=async()=>{$('msg').textContent='Copying…';$('msg').textContent=await Plays.sync(true)||'Copied.';draw()};$('off').onclick=()=>{Plays.disconnect();$('msg').textContent='Disconnected. You can also delete the token on GitHub.';draw()};draw();
+</script></body></html>

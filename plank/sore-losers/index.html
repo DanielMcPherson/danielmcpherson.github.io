@@ -35,7 +35,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:
 @media(orientation:landscape) and (max-height:560px){#board{position:absolute;left:14px;top:12px;min-width:200px;padding:8px 14px}#time{font-size:50px}#pop{top:40%}#news{left:14px;top:190px;max-width:230px;font-size:18px;transform:scale(0)}#news.on{transform:none}#setup>div{display:grid;grid-template-columns:auto auto;gap:0 30px;align-items:center}#count{font-size:80px}#dish{width:130px;height:130px;margin:6px auto}}
 [hidden]{display:none!important}
 .allgames{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:9;padding:12px 16px;border-radius:12px;background:#000a;color:#fff;font-weight:700;text-decoration:none}
-</style><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"></head><body>
+</style><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"><script src="../plays.js" data-game="sore-losers" defer></script></head><body>
 <canvas id="gl"></canvas><div id="flash"></div>
 <div id="hud" hidden><div id="board"><div id="time" class="big">0:00</div><div id="phase"></div><div id="size"></div><div id="bar"><i></i></div><div id="next"></div></div><div id="pop" class="big"></div><div id="news"></div></div>
 <section class="panel" id="menu"><div><a class="allgames" href="../">All games</a><h1>Sore Losers</h1><p id="intro">Lean to slide your mallet. Knock the puck into the far goal.</p><p id="rule" class="lab"></p>
