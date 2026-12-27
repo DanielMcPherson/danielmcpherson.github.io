@@ -25,13 +25,23 @@ One thing a week, not both. More than that is overwhelming and leaves him no tim
 - **Which game to update:** one he has been playing a lot lately and has likely seen most of. Moonshiner is his favorite and the first choice when the play history says little. Don't update the same game twice in a row unless he asks.
 - "Never clone the most played game" is about new games. Updating that game itself is welcome.
 
+**An update adds; it never replaces.** Daniel's words, in short: new material added to the game he has, without losing progress or anything he currently enjoys. Extend the existing world before offering a separate second one. Everything he could do, see or had unlocked before the update must still be there after it. If something old has to change to make room, leave it alone and add beside it.
+
 What makes a good update:
 - **Real new material:** places, routes, missions, characters, dialogue, reactions, and more to discover after the goal. Not just new numbers or colors.
 - **He should meet something new in the first planks after it,** with more left to find over the next week or two.
 - **Keep what he likes:** the handling, controls and overall feel stay as they are.
-- **Never lose his progress.** Keep the same `key` and every saved field; add new fields with defaults. Test by loading a save from the old version and checking that everything carries over.
+- **Never lose his progress.** Keep the same `key` and every saved field; add new fields with defaults. Test by loading a save from the old version, partly progressed, and checking that everything carries over (in Crabzilla: the crab's size, cities opened, trophies; in Moonshiner: cash, truck, postcards).
 - Stretches that ask for a different movement are welcome as contrast (next sections). The rule about a new main pattern applies to new games only.
 - Change only the game being updated. Playtest it like a new one, including past the goal to at least 5 minutes.
+
+### Two kinds of pull
+
+Every game and update should have both (Daniel's own way of putting it):
+- **Come back over several days:** something that grows and is kept, like leveling up the crab, opening roads or finishing missions.
+- **Thirty more seconds:** small temptations while he is on the board: finish this bonus mission, see what happens next. The police chase and then the light in Moonshiner kept him planking at least another minute. Chain several, each starting as the last one ends, so there is always one more thing just ahead.
+
+As of 2026-12-27 he says exploring these games has him using the board more often and for longer than the commercial ones did. Finding out what is in there is a big part of it: keep things to discover.
 
 ## What he actually plays
 

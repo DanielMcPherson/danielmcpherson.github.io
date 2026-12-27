@@ -22,7 +22,13 @@ Natural fits below: helicopter (steady hold while the winch runs, against wind),
 
 ## Updates to games he keeps playing
 
-- **Moonshiner (first in line):** give the light after the sheriff a story and a payoff, with more to find beyond it; then new roads, customers, kinds of mission, dialogue, and things to bump into. Keep the handling and the flight off banked curves.
+- **Moonshiner (first in line).** Keep the handling and the flight off banked curves. Daniel's ideas, to be built up over several updates rather than all at once:
+  - The light after the sheriff gets a story and a payoff, with more to find beyond it.
+  - **Forks that matter.** Today a fork only changes which landmark comes next; the road after it is random either way, and he noticed. Give the two roads different character, sights, risks and things to find.
+  - **New roads in the same world,** added to what is there, not a second map to pick. Finishing missions opens new roads and areas of the county, and the county keeps growing with each update.
+  - **Missions.** There is no choice of mission or run now, only the next customer in turn. A simple choice on the start screen could come in, made before the plank starts. Just pressing Start must still work, and a run can stay partly random.
+  - New customers, dialogue, and things to bump into.
+- **Crabzilla (later).** New material only: new things to eat, places, characters, cities after the present three. His crab's size and the cities he has opened must survive.
 
 ## Kinds of play he already enjoys on the board
 
