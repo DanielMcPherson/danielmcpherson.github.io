@@ -20,6 +20,10 @@ Natural fits below: helicopter (steady hold while the winch runs, against wind),
 - **Marble contraption:** tip a marble through a machine that gains a new section each day.
 - ~~**Air hockey championship:** a ladder of opponents with personalities.~~ Made as Sore Losers.
 
+## Updates to games he keeps playing
+
+- **Moonshiner (first in line):** give the light after the sheriff a story and a payoff, with more to find beyond it; then new roads, customers, kinds of mission, dialogue, and things to bump into. Keep the handling and the flight off banked curves.
+
 ## Kinds of play he already enjoys on the board
 
 Growing hole, air hockey, winding-road driving, color memory, marble maze, intercepting targets.

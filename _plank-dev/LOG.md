@@ -15,6 +15,7 @@ Lessons: opponents that track the puck honestly saved everything (0 goals in 2 m
 Movement: following a line.
 Lean to drive a 1940s pickup of moonshine through the Blue Ridge at sunset; mailboxes, forks, landmarks. After the goal: a sheriff chase. Saves cash, truck upgrades, postcards.
 Daniel played it on the board: "lots of fun", more fun than the commercial plank app he uses. This and Plank the Halls are his favorites so far: both are about steering forward through a world.
+His favorite so far (2026-12-27). What he likes: the truck flying through the air as it banks off curves; funny moments sprinkled all through (running commentary, the details of each delivery, reactions when he bumps into things); and good extra material that tempts him to keep going after the goal. He has outrun the sheriff and chased the light, and wondered whether anything comes after it. Nothing does yet.
 Lessons: a frame time of zero turned the menu black (divide by zero). A covered bridge and a train blocked the camera. The sheriff was behind the player and unseen until a rear-view mirror was added.
 
 ## Crabzilla (2026-12-24, published)

@@ -1,6 +1,6 @@
 # Plank games: start here
 
-Small games Daniel plays on his phone while holding a forearm plank on a tilting board. The phone sits in the board; leaning the body steers. A new game is made about once a week. This folder is the workshop; `../plank/` is the live site it builds: https://danielmcpherson.github.io/plank/
+Small games Daniel plays on his phone while holding a forearm plank on a tilting board. The phone sits in the board; leaning the body steers. Once a week there is one new thing: a new game or an update to one he keeps playing. This folder is the workshop; `../plank/` is the live site it builds: https://danielmcpherson.github.io/plank/
 
 Read this file, then `IDEAS.md` (what to make) and `LOG.md` (what exists and what went wrong before).
 
@@ -17,9 +17,25 @@ Make him want to get on the board tomorrow morning, and keep him holding the pla
 - **Each game its own look and feel.** Choose a distinct setting, palette, typeface and sound. Don't reskin the last one.
 - Ideas here are suggestions. Use your own judgment and put your own spin on them.
 
+## Each week: a new game or an update
+
+One thing a week, not both. More than that is overwhelming and leaves him no time to play and explore what he has. (Daniel can ask for both in a particular week; the scheduled task says so when he does.)
+
+- **Roughly alternate.** Look at the dated entries in `LOG.md`: after a week with a new game, lean toward an update, and after an update, a new game. This is a default, not a rule. Skip an update if no game has earned one.
+- **Which game to update:** one he has been playing a lot lately and has likely seen most of. Moonshiner is his favorite and the first choice when the play history says little. Don't update the same game twice in a row unless he asks.
+- "Never clone the most played game" is about new games. Updating that game itself is welcome.
+
+What makes a good update:
+- **Real new material:** places, routes, missions, characters, dialogue, reactions, and more to discover after the goal. Not just new numbers or colors.
+- **He should meet something new in the first planks after it,** with more left to find over the next week or two.
+- **Keep what he likes:** the handling, controls and overall feel stay as they are.
+- **Never lose his progress.** Keep the same `key` and every saved field; add new fields with defaults. Test by loading a save from the old version and checking that everything carries over.
+- Stretches that ask for a different movement are welcome as contrast (next sections). The rule about a new main pattern applies to new games only.
+- Change only the game being updated. Playtest it like a new one, including past the goal to at least 5 minutes.
+
 ## What he actually plays
 
-`page/plays.js` is added to every published game by `build.py`. It watches `window.__g.C` and logs each plank: game, start, seconds, goal, and whether he was on the board. He sees it on `plays.html`. If he has connected it, the log is also copied to his **private** repository `DanielMcPherson/plank-plays`. Clone that and run `python3 tools/plays.py <clone>` before choosing a game. If the repository is missing, empty or can't be reached, carry on without it.
+`page/plays.js` is added to every published game by `build.py`. It watches `window.__g.C` and logs each plank: game, start, seconds, goal, and whether he was on the board. He sees it on `plays.html`. If he has connected it, the log is also copied to his **private** repository `DanielMcPherson/plank-plays`. Clone that and run `python3 tools/plays.py <clone>` before choosing what to make. If the repository is missing, empty or can't be reached, carry on without it.
 
 How to use it (Daniel's own instruction: get a general idea of the themes and styles of play that motivate him, never clone the most played game, and keep coming up with new ideas):
 - Time held past the goal and coming back on other days say the most. Total time favors older games, and every new game gets a novelty play or two, so compare fairly.
@@ -64,7 +80,7 @@ Why (checked December 2026; mostly small lab studies of muscle activity, so a gu
 
 - This repository is public. Only commit art, fonts and sound you made or that are free to redistribute (OFL fonts, for example). Never commit purchased assets, and no personal details.
 - Never use known characters or brands.
-- Don't change published games while adding a new one, and don't change `shared/plank-core.js` in a way that breaks them. If it must change, playtest every game that uses it.
+- Don't change published games, except the one being updated that week, and don't change `shared/plank-core.js` in a way that breaks them. If it must change, playtest every game that uses it.
 - Everything runs offline from local files: no CDN links.
 
 ## Making a game
@@ -78,6 +94,10 @@ Why (checked December 2026; mostly small lab studies of muscle activity, so a gu
 7. Add an entry to `LOG.md` and cross the idea off in `IDEAS.md`, in the same commit.
 
 Keep it light: aim for under 200 draw calls and 200,000 triangles, and add instanced meshes for anything repeated. It runs on an Android phone in Chrome.
+
+## Updating a game
+
+Edit it in `games/<name>/`, then follow steps 3 to 6 above. It keeps its folder and address; move it to the top of `page/games.js` and refresh its picture only if it looks different now. Add a dated `LOG.md` entry titled `<Game> update`, saying what was added and which ideas are left. Tell him it is ready without giving away what is new.
 
 ## Tools
 
