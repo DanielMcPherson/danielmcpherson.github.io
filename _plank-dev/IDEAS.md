@@ -8,12 +8,39 @@ Plank the Halls and Moonshiner: following a line. Crabzilla: free steering in al
 **Never a main pattern yet: steady hold, off-center hold, slow circles, slow sweeps, diagonals, steady against a push.** Start with a hold or circles.
 Natural fits below: helicopter (steady hold while the winch runs, against wind), UFO (off-center holds with the beam), tornado (slow circles), junkyard crane (slow sweeps, then a hold to drop). New ideas count just as much.
 
+## Next in the queue: Snowball (Daniel asked for it 2026-12-27)
+
+**When:** the first new game after the January 1, 2027 release, aiming for Friday, January 8. Don't use it on January 1, and don't make that week's new game a downhill or slow-sweep game either.
+
+**What he said.** He played a browser snowball game (https://adirberkowitz.com/avalanche/) and thought the idea would suit the plank board. He liked: rolling downhill all the time, steering left and right and controlling speed, crashing through things, and growing larger and more powerful. It was full of surprises (chasing down a yeti), and some things made you smaller (attacking helicopters). It looks more realistic than the plank games so far, which is welcome: the games don't need a uniform look. In that game, hitting something too big stops you and ends the run. **The plank version must not do that.**
+
+**Take the qualities, not the game.** Own name, setting, characters, jokes, layout and art. Don't use its code or assets.
+
+**Movement.** Main: slow sweeps, 3 to 5 seconds each way (wide carves gather the most snow; jerky ones gather little). Contrast: steady level holds in the air off big jumps (steadier means farther and a cleaner landing). Forward and back control speed, gently, and neither is needed for long. Check that left and right come out even.
+
+**Rules of the hill**
+- Always rolling. Too big to break means a comic bounce, a puff of lost snow and a way around, never a stop.
+- Show plainly what can be smashed now and what comes next, by size. "Nearly big enough" is the 30-more-seconds pull.
+- Things that shrink you are funny and brief, and leave a way to win the snow back. Never below a size that is still fun, and less of it as he tires.
+- No buttons. Any burst of speed comes by itself, earned by smooth carving.
+- Not Crabzilla again: that is free roaming with a size that is saved. Here size rises and falls within a run, and what is saved is the mountain: what he flattened, what got rebuilt, runs that opened, who holds a grudge.
+
+**Seeds, to bend or drop**
+- Things stick to the ball and stay visible: a sofa, a tuba, a ski instructor who keeps teaching.
+- The resort's loudspeaker reports each disaster as a feature of the holiday package.
+- The mountain's own creature starts out chasing the ball, until the ball is bigger.
+- Shrinkers: a hot spring, salt trucks, a sauna whose guests object, a sunny patch, a village with hair dryers.
+- The resort rebuilds between days, each time with a worse plan to stop him (a wall, a bigger wall, a ramp by mistake).
+- After the goal: the slope behind lets go and he leads the avalanche, with easy steering and everything breakable. Then one more thing beyond that.
+
+**Look.** Natural light, low sun, long blue shadows, powder spray, tracks carved behind the ball. Fake the costly parts and keep within the drawing limits in `README.md`; smooth running on the phone comes before realism.
+
 ## Not made yet
 
 - **Bottomless:** you are a hole in the ground. Swallow small things, grow, swallow bigger things. (Close to Crabzilla; needs a different heart, such as puzzles about what fits, or what comes back up.)
 - **Rescue helicopter:** hang a rope under a helicopter and pick up people, goats and pianos.
 - **UFO:** abduct cows and lawn furniture, and return them to the wrong farms.
-- **Snowball:** roll downhill, gather a village.
+- **Snowball:** next in the queue, see above.
 - **Tornado:** tidy or wreck a county, carrying odd things to odd places.
 - **Junkyard crane:** swing a magnet and build something ridiculous that is saved between days.
 - **Fish:** go upstream, or up the food chain.
