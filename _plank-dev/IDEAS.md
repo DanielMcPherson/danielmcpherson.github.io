@@ -8,6 +8,15 @@ Plank the Halls and Moonshiner: following a line. Crabzilla: free steering in al
 **Never a main pattern yet: steady hold, off-center hold, slow circles, slow sweeps, diagonals, steady against a push.** Start with a hold or circles.
 Natural fits below: helicopter (steady hold while the winch runs, against wind), UFO (off-center holds with the beam), tornado (slow circles), junkyard crane (slow sweeps, then a hold to drop). New ideas count just as much.
 
+## Art styles: keep them different (Daniel, 2026-12-29)
+
+Games should have different art styles, so the collection stays surprising and interesting. When choosing a new game, choose its look too, and make it clearly unlike the last couple in `LOG.md`: a different way of drawing, not just another palette. Fit the style to the game. These are possibilities, not a list to work through, and other styles are welcome. Updates keep the look a game already has.
+
+- **Low poly:** Crabzilla as it is now.
+- **Modern, more realistic:** planned for Snowball, below.
+- **Retro 80s CRT and synthwave:** not used yet. He saw a browser racing game with this look and thought it would suit plank games. Green phosphor glow or 80s video game colors on black, bright outlines, simple filled shapes, scanlines, palm trees, a striped sun, a city skyline, tunnels with lights streaking overhead. **Don't show an actual old TV or monitor;** the game fills the screen.
+  - Our suggestions: keep scanlines light, and avoid strong flicker, screen curvature and heavy blur, since he is looking at it up close for minutes. Fake the glow cheaply. The color could change as a reward (green, amber, then full neon past the goal).
+
 ## Next in the queue: Snowball (Daniel asked for it 2026-12-27)
 
 **When:** the first new game after the January 1, 2027 release, aiming for Friday, January 8. Don't use it on January 1, and don't make that week's new game a downhill or slow-sweep game either.
@@ -37,6 +46,7 @@ Natural fits below: helicopter (steady hold while the winch runs, against wind),
 
 ## Not made yet
 
+- **Retro night racer:** arcade driving in the 80s CRT style above. Daniel says this style of racing game would be perfect, but not necessarily a clone of the one he saw: own name, cars, roads and hook, and none of its code or art. Leave out its countdown clock; nothing may end the run. It also needs a different heart from Moonshiner, his other driving game. One way: long banked curves held at a part lean (off-center holds, alternating sides), with level straights and tunnels as the rest.
 - **Bottomless:** you are a hole in the ground. Swallow small things, grow, swallow bigger things. (Close to Crabzilla; needs a different heart, such as puzzles about what fits, or what comes back up.)
 - **Rescue helicopter:** hang a rope under a helicopter and pick up people, goats and pianos.
 - **UFO:** abduct cows and lawn furniture, and return them to the wrong farms.
