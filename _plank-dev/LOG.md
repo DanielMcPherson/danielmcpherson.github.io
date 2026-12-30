@@ -1,5 +1,12 @@
 # Log, newest first
 
+## Moonshiner: ways to lose the sheriff (2026-12-30, asked for by Daniel between releases)
+Not the weekly release: the January 1 Moonshiner update still goes ahead, on top of this.
+He loved the line about beating the train but never saw it, because it crossed behind him. The end of the chase is now staged: the truck drives itself for about 7 seconds while a film camera watches, partly in slow motion, then he gets the wheel back and the light appears as before. Five endings: `train`, `creek`, `hay`, `balloon`, `ham`. The train comes first, then ones he has not seen, then any but the last one. New save fields `ways` and `lastWay`; the menu and end screen count them.
+He was told about the train only. Don't list the others to him; they are surprises.
+To add another: one entry in `WAYS` in `game.js` (see the comment there). Set `window.__WAY='creek'` to force one while testing.
+Lessons: his phone is upright in the board, so film along the road, not across it; a wide side view crops everything. Light the scene from the camera's side, or things look grey at night. Put "Lost him!" high on the screen, off the action. Keep the road behind the truck while a scene is showing.
+
 ## Fixes after Daniel played (2026-12-25)
 - All games: a single touch paused the game, most likely a drop of sweat mid-plank. Pausing now takes a double tap in one place.
 - All games: the "board was put down" check fired after 3 seconds of steady tilt or 0.8 s of extreme lean, so hard leaning could end a plank. It now needs 12 seconds of stillness or 2.5 s past 40 degrees. The playtest checks for this.

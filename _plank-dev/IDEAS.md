@@ -65,6 +65,7 @@ Games should have different art styles, so the collection stays surprising and i
   - **New roads in the same world,** added to what is there, not a second map to pick. Finishing missions opens new roads and areas of the county, and the county keeps growing with each update.
   - **Missions.** There is no choice of mission or run now, only the next customer in turn. A simple choice on the start screen could come in, made before the plank starts. Just pressing Start must still work, and a run can stay partly random.
   - New customers, dialogue, and things to bump into.
+  - More ways to lose the sheriff (five exist, see `LOG.md`). Possible: a herd of cows, a parade, Dale the bear, the county fair, a drive-in movie screen.
 - **Crabzilla (later).** New material only: new things to eat, places, characters, cities after the present three. His crab's size and the cities he has opened must survive.
 
 ## Kinds of play he already enjoys on the board
