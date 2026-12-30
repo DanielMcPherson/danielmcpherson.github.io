@@ -1,5 +1,8 @@
 # Log, newest first
 
+## Sound fix (2026-12-30)
+Crabzilla once started silent on his phone; he quit and started again. Cause not confirmed, but the games asked for sound only once, at Start. They now ask again every 0.7 s during the countdown and play. A silent start can also leave a few seconds in the play log; `tools/plays.py` ignores anything under 15 seconds.
+
 ## Moonshiner: ways to lose the sheriff (2026-12-30, asked for by Daniel between releases)
 Not the weekly release: the January 1 Moonshiner update still goes ahead, on top of this.
 He loved the line about beating the train but never saw it, because it crossed behind him. The end of the chase is now staged: the truck drives itself for about 7 seconds while a film camera watches, partly in slow motion, then he gets the wheel back and the light appears as before. Five endings: `train`, `creek`, `hay`, `balloon`, `ham`. The train comes first, then ones he has not seen, then any but the last one. New save fields `ways` and `lastWay`; the menu and end screen count them.

@@ -1,9 +1,9 @@
 """python3 plays.py <folder of the private plank-plays clone>
-Says which games Daniel plays on the board most and longest. Desk tests (board false) are left out."""
+Says which games Daniel plays on the board most and longest. Desk tests (board false) and false starts under 15 seconds are left out."""
 import json,glob,sys,datetime as D
 P=[];before={}
 for f in glob.glob(sys.argv[1]+'/plays-*.json'):
-    j=json.load(open(f));P+=[p for p in j['plays'] if p.get('board')]
+    j=json.load(open(f));P+=[p for p in j['plays'] if p.get('board') and p['secs']>=15]
     for g,b in j.get('before',{}).items(): before.setdefault(g,[]).append(b)
 if not P: print('No board plays recorded yet.')
 now=D.datetime.now(D.timezone.utc);when=lambda p:D.datetime.fromisoformat(p['at'].replace('Z','+00:00'));m=lambda s:f'{int(s)//60}:{int(s)%60:02d}'

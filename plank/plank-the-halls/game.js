@@ -225,6 +225,7 @@ function pause(){if(S.mode!='play')return;S.mode='paused';show('paused');snd?.mu
 $('resume').onclick=()=>{S.mode='setup';setupT=M.ok?6:2;samples=[];lastTick=0;show('setup');if(snd)snd.mus.gain.setTargetAtTime(.5,snd.c.currentTime,.1)};
 $('finish').onclick=()=>finish(0);$('again').onclick=begin;$('start').onclick=begin;$('toMenu').onclick=menu;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(S.mode!='menu')stayAwake()});
+setInterval(()=>{const c=snd?.c;if(c&&!document.hidden&&(S.mode=='setup'||S.mode=='play')&&c.state!='running'&&c.state!='closed')c.resume().catch(()=>{})},700);
 function finish(back){const t=Math.max(0,S.t-back);S.mode='done';$('hud').hidden=true;fx('end');snd?.mus.gain.setTargetAtTime(0,snd.c.currentTime,.1);
  const b=store.get('best',{t:0,s:0}),nt=t>b.t,ns=S.score>b.s;if(t>5)store.set('best',{t:Math.max(t,b.t),s:Math.max(S.score,b.s)});
  $('verdict').textContent=t>=S.goal+SPRINT?'You made it to the North Pole.':t>=S.goal?'Goal reached, and then some.':t>=S.goal*.6?'Solid shift. Santa approves.':'A warm-up lap. The elves have seen worse.';
@@ -242,6 +243,6 @@ function frame(dt){if(S.mode=='menu'){sim(dt,true);if(S.t>100)S.t=20}
 menu();
 if(!CAP){let p=performance.now();const loop=n=>{const dt=Math.min(.05,(n-p)/1000);p=n;frame(dt);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 /* test and filming hooks */
-window.__pth={begin,sim,readTilt,S,M,opt,frame,reset,leanFrom,dropped,onMotion,show,finish,events:()=>events,play(goal){reset(goal);S.mode='play';show('');$('hud').hidden=false;fx('go');pop('Go!')},
+window.__pth={snd:()=>snd,begin,sim,readTilt,S,M,opt,frame,reset,leanFrom,dropped,onMotion,show,finish,events:()=>events,play(goal){reset(goal);S.mode='play';show('');$('hud').hidden=false;fx('go');pop('Go!')},
  async audio(dur,evs,goal){const sr=44100,c=new OfflineAudioContext(2,dur*sr,sr),s=new Snd(c);s.next=.1;let t=0;while(t<dur){t+=.5;s.bars(t,t>=goal?204:172)}for(const[a,k,b]of evs)if(a<dur-.1)s.fx(k,a+.005,b);const b=await c.startRendering();const L=b.getChannelData(0),o=new Int16Array(L.length);for(let i=0;i<L.length;i++)o[i]=clamp(L[i],-1,1)*32767;let r='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=32768)r+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(r)}};
 }

@@ -57,6 +57,8 @@ function pause(){if(C.mode!='play')return;C.mode='paused';cfg.onPause?.();show('
 C.finish=back=>{C.mode='done';$('hud').hidden=true;cfg.onFinish(Math.max(0,C.time-back));C.mode='play';C.fx('end');C.mode='done';show('done')};
 $('resume').onclick=()=>{C.mode='setup';setupT=M.ok?6:2;samples=[];last=0;show('setup')};$('finish').onclick=()=>C.finish(0);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(C.mode!='menu')awake()});
+/* the phone can hold sound back at the start or cut it off later, so keep asking for it */
+setInterval(()=>{const c=C.snd?.c;if(c&&!document.hidden&&(C.mode=='setup'||C.mode=='play')&&c.state!='running'&&c.state!='closed')c.resume().catch(()=>{})},700);
 C.choice=(row,list,key)=>{$(row).innerHTML=list.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');const up=()=>[...$(row).children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==opt[key]));$(row).onclick=e=>{const v=e.target.dataset.v;if(v){opt[key]=+v;store.set('opt',opt);up()}};up()};
 C.choice('goalRow',cfg.goals.map(s=>[s,(s/60|0)+':'+String(s%60).padStart(2,'0')]),'goal');C.choice('leanRow',[[6,'A little'],[9,'Medium'],[13,'A lot']],'lean');
 for(const k of['inv','snd']){const b=$(k),u=()=>b.setAttribute('aria-pressed',opt[k]);b.onclick=()=>{opt[k]=!opt[k];store.set('opt',opt);u()};u()}
