@@ -1,7 +1,12 @@
 # Log, newest first
 
-## 2027-01-01
-Fringe Club plank game: made, kept private.
+## Fringe Club: Unlicensed (2027-01-01, published)
+Movement: slow circles, with off-center holds and level rests.
+Lean to move clippers, scissors, dye and water over a client's head while the chair turns by itself; level lifts the tool off. No score: the clients' faces and remarks are the reward. Each haircut, a photo and the odd tips are kept, and clients come back with the hair he gave them, a little grown out. After the goal there are several strange appointments in a row (not told to Daniel).
+It wraps the real Fringe Club salon engine (private repository `fringe-club`, branch `reaction-review`). Our part is `unlicensed.js` and `index.html`; `game.js`, `expressions.js`, `moments.js`, `tools.js`, `haircuts.js`, `score.js` and the `.mjs` files are copied from there, with model loading changed in `maya.mjs` and one line in `GLTFLoader.mjs`. Models are `artwork/<name>-face.json`: the game's GLB with smaller textures, as base64. Don't add FBX or Blender files.
+First kept as a private artifact because of a rule against paid assets; Daniel dropped that rule the same day.
+Lessons: it loads its models with fetch, so `tools/playtest.py` (file://) can't run it; test through a local web server. `__CAP` runs it on its own clock and `__SKIP` skips drawing for speed, which leaves false white balloons after a wash in pictures. The engine has global names such as `tilt` and `pointer`, so test code must not reuse them. Its judge calls nearly every plank haircut botched, so our own kinder measure decides her reaction.
+Big models are left out of the offline copy in `build.py`; each is saved the first time it is played.
 
 ## Moonshiner update (2026-12-31 to 2027-01-01, published 2027-01-01)
 Movement unchanged: following a line, with slow sweeps on the new night roads.

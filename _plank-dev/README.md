@@ -88,7 +88,7 @@ Why (checked December 2026; mostly small lab studies of muscle activity, so a gu
 
 ## Rules
 
-- This repository is public. Only commit art, fonts and sound you made or that are free to redistribute (OFL fonts, for example). Never commit purchased assets, and no personal details.
+- This repository is public. Commit art, fonts and sound you made or that are free to redistribute (OFL fonts, for example). **Assets Daniel paid for may be used in games and published in them** (his decision, January 1, 2027), in the form the game loads, such as converted and compressed models. Never commit or publish the original asset files themselves: no FBX files, Blender scenes or other source files. No personal details.
 - Never use known characters or brands.
 - Don't change published games, except the one being updated that week, and don't change `shared/plank-core.js` in a way that breaks them. If it must change, playtest every game that uses it.
 - Everything runs offline from local files: no CDN links.

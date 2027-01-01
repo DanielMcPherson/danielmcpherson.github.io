@@ -4,8 +4,8 @@ Pick what sounds most fun and most different from the last two games in `LOG.md`
 
 ## Body patterns so far (see "How his body should move" in README.md)
 
-Plank the Halls and Moonshiner: following a line. Crabzilla: free steering in all directions. Sore Losers: quick shifts.
-**Never a main pattern yet: steady hold, off-center hold, slow circles, slow sweeps, diagonals, steady against a push.** Start with a hold or circles.
+Plank the Halls and Moonshiner: following a line. Crabzilla: free steering in all directions. Sore Losers: quick shifts. Fringe Club: Unlicensed: slow circles, then off-center holds.
+**Never a main pattern yet: steady hold, slow sweeps, diagonals, steady against a push.** Start with a hold or circles.
 Natural fits below: helicopter (steady hold while the winch runs, against wind), UFO (off-center holds with the beam), tornado (slow circles), junkyard crane (slow sweeps, then a hold to drop). New ideas count just as much.
 
 ## Art styles: keep them different (Daniel, 2026-12-29)
