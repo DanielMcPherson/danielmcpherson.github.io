@@ -1,5 +1,8 @@
 # Log, newest first
 
+## 2027-01-01
+Fringe Club plank game: made, kept private.
+
 ## Moonshiner update (2026-12-31 to 2027-01-01, published 2027-01-01)
 Movement unchanged: following a line, with slow sweeps on the new night roads.
 Not told to Daniel; these are surprises.
