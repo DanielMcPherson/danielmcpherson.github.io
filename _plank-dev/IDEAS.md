@@ -59,12 +59,8 @@ Games should have different art styles, so the collection stays surprising and i
 
 ## Updates to games he keeps playing
 
-- **Moonshiner (first in line).** Keep the handling and the flight off banked curves. Daniel's ideas, to be built up over several updates rather than all at once:
-  - The light after the sheriff gets a story and a payoff, with more to find beyond it.
-  - **Forks that matter.** Today a fork only changes which landmark comes next; the road after it is random either way, and he noticed. Give the two roads different character, sights, risks and things to find.
-  - **New roads in the same world,** added to what is there, not a second map to pick. Finishing missions opens new roads and areas of the county, and the county keeps growing with each update.
-  - **Missions.** There is no choice of mission or run now, only the next customer in turn. A simple choice on the start screen could come in, made before the plank starts. Just pressing Start must still work, and a run can stay partly random.
-  - New customers, dialogue, and things to bump into.
+- **Moonshiner (big update January 1, 2027, so give something else a turn next).** Done: a story for the light, forks with different roads, favors to choose from, new customers and things to bump. Left for later updates:
+  - More favors, and people from them turning up again. More roads; the county keeps growing with each update.
   - More ways to lose the sheriff (five exist, see `LOG.md`). Possible: a herd of cows, a parade, Dale the bear, the county fair, a drive-in movie screen.
 - **Crabzilla (later).** New material only: new things to eat, places, characters, cities after the present three. His crab's size and the cities he has opened must survive.
 

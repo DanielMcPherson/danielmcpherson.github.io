@@ -1,5 +1,18 @@
 # Log, newest first
 
+## Moonshiner update (2026-12-31 to 2027-01-01, published 2027-01-01)
+Movement unchanged: following a line, with slow sweeps on the new night roads.
+Not told to Daniel; these are surprises.
+- **The light has a driver.** After two touches, or about 17 seconds of trying, it turns onto a road of its own. Six parts in `TALE` (words, colors, road) and `ENDS` (the short staged scene that closes each), told in order across planks and chained in one plank for as long as he holds: about 35 s of road, 7 to 10 s of scene, then the light again. After part 6 the last road keeps coming back with changes, mixed with the older ones. Lanterns mark a gentle sweep and play a tune. Keepsakes, a lamp on the truck and a mark in the night sky stay.
+- **Forks matter.** Eight roads in `ROADS`, each with its own land (`LAND`, `TINT`, `WILD`), scenery (`DRESS`) and things to bump. Signs name the road and the landmark. Roads he has not driven come first; four open by doing favors.
+- **Favors.** A choice on the start screen, with the first already picked, so Start still just works. Six in `FAVS`. They ride along with the usual delivery and change the truck, and one changes the music.
+- Six new customers (`FOLK2`, taking turns with the old ten), more radio, rhyming roadside signs, ramps.
+Save: new fields `nell stars favs roads r0 fav rhyme`, all with defaults; old saves checked.
+Testing: `__CH=0..5` forces a part, `__FAV='hens'` a favor.
+Lessons: additive see-through models burn out to white near the camera; normal blending reads better. Film scenes need the leading truck off to one side or it hides everything. localStorage can come back empty after a reload from `file://` in the test browser (also loses saves planted by the test); check saves over http.
+Ideas left: more favors and roads, more ways to lose the sheriff (a parade, a drive-in movie), the county remembering favors, people from favors turning up later.
+The play history repository could not be opened by this run.
+
 ## Sound fix (2026-12-30)
 Crabzilla once started silent on his phone; he quit and started again. Cause not confirmed, but the games asked for sound only once, at Start. They now ask again every 0.7 s during the countdown and play. A silent start can also leave a few seconds in the play log; `tools/plays.py` ignores anything under 15 seconds.
 
